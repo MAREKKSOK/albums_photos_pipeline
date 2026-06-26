@@ -1,0 +1,52 @@
+
+version: 2
+
+models:
+  - name: stg_albums
+    description: "Raw table with information about albums"
+    columns:
+      - name: album_id
+        tests:
+          - unique 
+          - not_null
+      - name: user_id
+        tests:
+          - not_null 
+
+  - name: stg_photos
+    description: "Raw table with information about photos"
+    columns:
+      - name: photo_id
+        tests:
+          - unique 
+          - not_null
+      - name: album_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_albums')
+              field: album_id
+
+  - name: top_5_album_photos
+    description: "Top 5 albums with biggest count of photos"
+    columns:
+      - name: user_id
+        tests:
+          - unique 
+          - not_null
+
+  - name: top_5_user_albums
+    description: "Top 5 users with biggest count of albums"
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+
+  - name: top_5_user_photos
+    description: "Top 5 users with biggest count of photos"
+    columns:
+      - name: photo_id
+        tests:
+          - unique
+          - not_null

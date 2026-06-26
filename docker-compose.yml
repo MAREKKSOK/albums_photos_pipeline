@@ -1,0 +1,23 @@
+services:
+  postgres_db:
+    image: postgres:16
+    container_name: albums_photos_postgres
+    environment:
+      POSTGRES_DB: albums_photos_db
+      POSTGRES_USER: marek
+      POSTGRES_PASSWORD: marek
+    ports:
+      - '5435:5432'
+    volumes:
+      - 'postgres_data:/var/lib/postgresql/data'
+
+  python_app:
+    build: .
+    container_name: albums_photos_python
+    depends_on:
+      - postgres_db
+    volumes:
+      - '.:/app'
+
+volumes:
+  postgres_data:
